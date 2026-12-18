@@ -1,0 +1,243 @@
+{
+  "version": "v2",
+  "model": "qwen3:4b-q4_K_M",
+  "generated_at": "2026-12-18T13:53:46+08:00",
+  "sentry_dsn_configured": true,
+  "totals": {
+    "questions": 3,
+    "correct": 3,
+    "model_calls": 6,
+    "tool_calls": 3,
+    "tool_errors": 0,
+    "duplicate_tool_calls": 0,
+    "input_tokens": 7489,
+    "output_tokens": 353,
+    "total_tokens": 7842,
+    "elapsed_s": 6.423
+  },
+  "results": [
+    {
+      "id": "q1_all",
+      "conversation_id": "conv_v2_q1_all",
+      "question": "Which store-SKU pairs will stock out before their supplier's lead time arrives? Return a JSON array of objects {store, sku, days_until_stockout, lead_time_days} sorted by store then sku. Output JSON only.",
+      "expected": [
+        {
+          "store": "east",
+          "sku": "paper_cups",
+          "days_until_stockout": 2,
+          "lead_time_days": 3
+        },
+        {
+          "store": "east",
+          "sku": "vanilla_syrup",
+          "days_until_stockout": 3,
+          "lead_time_days": 5
+        },
+        {
+          "store": "north",
+          "sku": "oat_milk",
+          "days_until_stockout": 3,
+          "lead_time_days": 4
+        },
+        {
+          "store": "north",
+          "sku": "paper_cups",
+          "days_until_stockout": 2,
+          "lead_time_days": 3
+        },
+        {
+          "store": "south",
+          "sku": "espresso_beans",
+          "days_until_stockout": 1,
+          "lead_time_days": 2
+        },
+        {
+          "store": "south",
+          "sku": "vanilla_syrup",
+          "days_until_stockout": 4,
+          "lead_time_days": 5
+        }
+      ],
+      "answer": "[{\"store\": \"east\", \"sku\": \"paper_cups\", \"days_until_stockout\": 2, \"lead_time_days\": 3}, {\"store\": \"east\", \"sku\": \"vanilla_syrup\", \"days_until_stockout\": 3, \"lead_time_days\": 5}, {\"store\": \"north\", \"sku\": \"oat_milk\", \"days_until_stockout\": 3, \"lead_time_days\": 4}, {\"store\": \"north\", \"sku\": \"paper_cups\", \"days_until_stockout\": 2, \"lead_time_days\": 3}, {\"store\": \"south\", \"sku\": \"espresso_beans\", \"days_until_stockout\": 1, \"lead_time_days\": 2}, {\"store\": \"south\", \"sku\": \"vanilla_syrup\", \"days_until_stockout\": 4, \"lead_time_days\": 5}]",
+      "grade": {
+        "correct": true,
+        "parsed": [
+          {
+            "store": "east",
+            "sku": "paper_cups",
+            "days_until_stockout": 2,
+            "lead_time_days": 3
+          },
+          {
+            "store": "east",
+            "sku": "vanilla_syrup",
+            "days_until_stockout": 3,
+            "lead_time_days": 5
+          },
+          {
+            "store": "north",
+            "sku": "oat_milk",
+            "days_until_stockout": 3,
+            "lead_time_days": 4
+          },
+          {
+            "store": "north",
+            "sku": "paper_cups",
+            "days_until_stockout": 2,
+            "lead_time_days": 3
+          },
+          {
+            "store": "south",
+            "sku": "espresso_beans",
+            "days_until_stockout": 1,
+            "lead_time_days": 2
+          },
+          {
+            "store": "south",
+            "sku": "vanilla_syrup",
+            "days_until_stockout": 4,
+            "lead_time_days": 5
+          }
+        ],
+        "error": null
+      },
+      "steps": 2,
+      "elapsed_s": 3.155,
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "input_tokens": 2501,
+        "output_tokens": 212,
+        "model_latency_s": 3.153,
+        "duplicate_tool_calls": 0,
+        "total_tokens": 2713
+      },
+      "tool_breakdown": {
+        "get_reorder_snapshot": 1
+      },
+      "tool_log": [
+        {
+          "step": 1,
+          "name": "get_reorder_snapshot",
+          "arguments": {},
+          "ok": true,
+          "error": null
+        }
+      ],
+      "trace_id": "1dc7153eab15499bb526fff411588055"
+    },
+    {
+      "id": "q2_north",
+      "conversation_id": "conv_v2_q2_north",
+      "question": "At the north store only, which SKUs are at risk of stocking out before their supplier lead time arrives? Return a JSON array of objects {store, sku, days_until_stockout, lead_time_days} sorted by sku. Output JSON only.",
+      "expected": [
+        {
+          "store": "north",
+          "sku": "oat_milk",
+          "days_until_stockout": 3,
+          "lead_time_days": 4
+        },
+        {
+          "store": "north",
+          "sku": "paper_cups",
+          "days_until_stockout": 2,
+          "lead_time_days": 3
+        }
+      ],
+      "answer": "[{\"store\": \"north\", \"sku\": \"oat_milk\", \"days_until_stockout\": 3, \"lead_time_days\": 4}, {\"store\": \"north\", \"sku\": \"paper_cups\", \"days_until_stockout\": 2, \"lead_time_days\": 3}]",
+      "grade": {
+        "correct": true,
+        "parsed": [
+          {
+            "store": "north",
+            "sku": "oat_milk",
+            "days_until_stockout": 3,
+            "lead_time_days": 4
+          },
+          {
+            "store": "north",
+            "sku": "paper_cups",
+            "days_until_stockout": 2,
+            "lead_time_days": 3
+          }
+        ],
+        "error": null
+      },
+      "steps": 2,
+      "elapsed_s": 1.747,
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "input_tokens": 2507,
+        "output_tokens": 83,
+        "model_latency_s": 1.746,
+        "duplicate_tool_calls": 0,
+        "total_tokens": 2590
+      },
+      "tool_breakdown": {
+        "get_reorder_snapshot": 1
+      },
+      "tool_log": [
+        {
+          "step": 1,
+          "name": "get_reorder_snapshot",
+          "arguments": {},
+          "ok": true,
+          "error": null
+        }
+      ],
+      "trace_id": "df25900184874a42ad729a04afaf8e5c"
+    },
+    {
+      "id": "q3_south_oat",
+      "conversation_id": "conv_v2_q3_south_oat",
+      "question": "Is oat_milk at risk at the south store? Return one JSON object {store, sku, at_risk, days_until_stockout, lead_time_days}. Output JSON only.",
+      "expected": {
+        "store": "south",
+        "sku": "oat_milk",
+        "at_risk": false,
+        "days_until_stockout": 8,
+        "lead_time_days": 4
+      },
+      "answer": "{\"store\": \"south\", \"sku\": \"oat_milk\", \"at_risk\": false, \"days_until_stockout\": 8, \"lead_time_days\": 4}",
+      "grade": {
+        "correct": true,
+        "parsed": {
+          "store": "south",
+          "sku": "oat_milk",
+          "at_risk": false,
+          "days_until_stockout": 8,
+          "lead_time_days": 4
+        },
+        "error": null
+      },
+      "steps": 2,
+      "elapsed_s": 1.521,
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "input_tokens": 2481,
+        "output_tokens": 58,
+        "model_latency_s": 1.52,
+        "duplicate_tool_calls": 0,
+        "total_tokens": 2539
+      },
+      "tool_breakdown": {
+        "get_reorder_snapshot": 1
+      },
+      "tool_log": [
+        {
+          "step": 1,
+          "name": "get_reorder_snapshot",
+          "arguments": {},
+          "ok": true,
+          "error": null
+        }
+      ],
+      "trace_id": "9842be4489cb46669ac54a60b4cccf58"
+    }
+  ]
+}
