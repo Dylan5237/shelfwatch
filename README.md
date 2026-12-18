@@ -2,7 +2,7 @@
 
 ShelfWatch is a **synthetic** stock-clerk agent for a fictional three-store coffee roastery. It answers questions such as "Which store-SKU pairs will stock out before their supplier's lead time arrives?" over 12 synthetic store-SKU rows.
 
-This repository is the reproducible companion for a Sentry Agent Tracing Challenge entry. It shows a real before/after debugging story on a local open-weight model (`qwen3:4b-q4_K_M` via Ollama — no paid API, no real business data):
+This repository is the reproducible companion for a Sentry Agent Tracing Challenge entry. Read the published article on DEV: [51 Tool Calls for 3 Questions: Tracing a Local 4B Agent with Sentry](https://dev.to/senji_wu/51-tool-calls-for-3-questions-tracing-a-local-4b-agent-with-sentry-7oa). It shows a real before/after debugging story on a local open-weight model (`qwen3:4b-q4_K_M` via Ollama — no paid API, no real business data):
 
 | Metric (3 questions) | v1 baseline | v2 snapshot-first |
 |---|---:|---:|
